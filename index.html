@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Ignitions Ltd</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body{background-color:rgb(24,24,27)} .ring-1{box-shadow:0 0 0 1px rgba(255,255,255,.12) inset}</style>
+<body class="text-neutral-100 selection:bg-blue-600/40">
+  
+  <!-- Analytics config (set your real IDs here) -->
+  <script>
+    window.ANALYTICS_PROVIDER = 'ga4';
+    window.ANALYTICS_ID = 'G-XXXXXXX';   // TODO: replace with your GA4 ID
+  </script>
+
+  
+  <!-- Cookie Banner -->
+  <div id="cookie-banner" class="fixed inset-x-0 bottom-0 z-50 hidden p-4">
+    <div class="mx-auto max-w-4xl rounded-2xl border border-white/10 bg-neutral-900/95 backdrop-blur p-4 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <p class="text-sm text-neutral-200">
+          We use essential cookies to make this site work, and optional analytics to improve it. You can change your choice anytime.
+        </p>
+        <div class="flex shrink-0 gap-2">
+          <button onclick="rejectAllCookies()" class="rounded-xl border border-white/15 px-4 py-2 text-sm hover:bg-white/5">Reject all</button>
+          <button onclick="acceptAllCookies()" class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold hover:bg-blue-500">Accept all</button>
+          <a href="privacy.html" class="rounded-xl border border-white/15 px-4 py-2 text-sm hover:bg-white/5">Learn more</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <script>
+  (function(){
+    const KEY = 'cookieConsent';
+    function get() { try { return JSON.parse(localStorage.getItem(KEY) || '{"analytics":null}'); } catch(e){ return {analytics:null}; } }
+    function set(v){ localStorage.setItem(KEY, JSON.stringify(v)); }
+    function showBanner(){ var c=get(); var el=document.getElementById('cookie-banner'); if(!el) return; el.style.display = (c.analytics===null)?'block':'none'; }
+
+    // --- Analytics loading (GA4-ready) ---
+    const PROVIDER = window.ANALYTICS_PROVIDER || 'ga4';
+    const ID = window.ANALYTICS_ID || '';
+
+    function loadGA4(id){
+      if (!id || /XXXX/.test(id) || document.getElementById('ga4-src')) return;
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); } window.gtag = gtag;
+      var s = document.createElement('script');
+      s.async = true; s.id = 'ga4-src';
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+      document.head.appendChild(s);
+      var inline = document.createElement('script');
+      inline.text = "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '" + id + "');";
+      document.head.appendChild(inline);
+    }
+    function enableAnalytics(){
+      var c = get();
+      if (c.analytics !== true) return;
+      if (PROVIDER === 'ga4') loadGA4(ID);
+    }
+    function disableGA4(id){
+      if (!id || /XXXX/.test(id)) return;
+      window['ga-disable-' + id] = true;
+    }
+    function disableAnalytics(){
+      if (PROVIDER === 'ga4') disableGA4(ID);
+    }
+
+    window.acceptAllCookies = function(){
+      set({analytics:true}); disableAnalytics(); enableAnalytics(); showBanner();
+    }
+    window.rejectAllCookies = function(){
+      set({analytics:false}); disableAnalytics(); showBanner();
+    }
+
+    document.addEventListener('DOMContentLoaded', function(){ showBanner(); enableAnalytics(); });
+  })();
+  </script>
+
+
+  <!-- NAV -->
+  <header class="sticky top-0 z-40 backdrop-blur bg-neutral-900/70 border-b border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2 group">
+        <img src="logo.webp" alt="Quantum Ignitions Ltd logo" class="h-8 w-8 rounded-lg ring-1 object-contain bg-white/5" />
+        <span class="font-semibold tracking-tight text-lg group-hover:text-white">Quantum Ignitions Ltd</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-neutral-300">
+        <a href="#packages" class="hover:text-white">Packages</a>
+        <a href="#process" class="hover:text-white">Process</a>
+        <a href="#capabilities" class="hover:text-white">Capabilities</a>
+        <a href="#work" class="hover:text-white">Work</a>
+        <a href="#faq" class="hover:text-white">FAQ</a>
+        <a href="#contact" class="inline-flex items-center gap-2 rounded-xl bg-white text-neutral-900 px-4 py-2 font-medium hover:opacity-90">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="min-h-screen">
+    <!-- HERO -->
+    <section id="home" class="relative overflow-hidden">
+      <div class="pointer-events-none absolute inset-0" style="background:radial-gradient(1200px 600px at 50% -100px, rgba(59,130,246,.35), transparent 60%);"></div>
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <p class="inline-flex items-center gap-2 text-xs tracking-wider uppercase text-blue-300/90 bg-blue-500/10 border border-blue-500/20 px-3 py-1 rounded-full">London‑based • Global</p>
+            <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+              Launch faster. <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Market smarter.</span>
+            </h1>
+            <p class="mt-6 text-lg text-neutral-300 max-w-xl">Quantum Ignitions Ltd is a product studio that turns raw ideas into shipped software — from MVP to V1 to growth.</p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="#packages" class="rounded-xl bg-blue-600 px-5 py-3 font-semibold hover:bg-blue-500 transition">Explore packages</a>
+              <a href="#contact" class="rounded-xl border border-white/15 px-5 py-3 font-semibold hover:bg-white/5 transition">Book a discovery call</a>
+            </div>
+          </div>
+          <div class="relative">
+            <div class="absolute -inset-4 -z-10 rounded-3xl" style="background:linear-gradient(135deg, rgba(37,99,235,.2), rgba(34,211,238,.1)); filter:blur(22px)"></div>
+            <div class="rounded-3xl border border-white/10 bg-neutral-900 p-4 shadow-2xl">
+              <div class="aspect-[16/10] rounded-2xl border border-white/10 p-6 grid grid-rows-[auto_1fr] gap-4" style="background:linear-gradient(135deg,#0B1220,transparent)">
+                <div class="flex items-center justify-between">
+                  <div class="h-3 w-24 rounded bg-white/10"></div>
+                  <div class="flex gap-1">
+                    <span class="h-3 w-3 rounded-full bg-red-400/60"></span>
+                    <span class="h-3 w-3 rounded-full bg-yellow-400/60"></span>
+                    <span class="h-3 w-3 rounded-full bg-green-400/60"></span>
+                  </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div class="rounded-xl border border-white/10 bg-white/5 p-4"><h3 class="font-semibold">Product</h3><ul class="mt-2 space-y-1 text-sm text-neutral-300"><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-blue-300"></span> Idea to MVP</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-blue-300"></span> User research &amp; testing</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-blue-300"></span> Roadmaps &amp; KPIs</li></ul></div>
+                  <div class="rounded-xl border border-white/10 bg-white/5 p-4"><h3 class="font-semibold">Engineering</h3><ul class="mt-2 space-y-1 text-sm text-neutral-300"><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-blue-300"></span> Web • Mobile</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-blue-300"></span> APIs • Data pipelines</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-blue-300"></span> Cloud &amp; DevOps</li></ul></div>
+                  <div class="rounded-xl border border-white/10 bg-white/5 p-4"><h3 class="font-semibold">Design</h3><ul class="mt-2 space-y-1 text-sm text-neutral-300"><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-blue-300"></span> Brand &amp; UI design</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-blue-300"></span> Prototyping</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-blue-300"></span> Design systems &amp; libraries</li></ul></div>
+                  <div class="rounded-xl border border-white/10 bg-white/5 p-4"><h3 class="font-semibold">Growth</h3><ul class="mt-2 space-y-1 text-sm text-neutral-300"><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-blue-300"></span> Go‑to‑market</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-blue-300"></span> Product analytics</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-blue-300"></span> SEO &amp; Ads</li></ul></div>
+                </div>
+              </div>
+            </div>
+            <p class="mt-3 text-xs text-neutral-400">Illustrative capability tiles — tailored to each engagement.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl sm:text-4xl font-bold">IT Imagery</h2>
+        <p class="mt-3 text-neutral-300">Crisp, on‑brand inline SVGs (blue &amp; white) — optimised for speed and clarity.</p>
+      </div>
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <article class="rounded-2xl border border-white/10 bg-white/5 overflow-hidden">
+          <div class="aspect-[16/9] bg-neutral-900 border-b border-white/10 flex items-center justify-center"><svg viewBox="0 0 400 240" class="w-11/12 h-5/6" role="img" aria-label="Code editor illustration">
+  <defs><linearGradient id="g1" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+  <rect width="400" height="240" rx="16" fill="#0b1220" stroke="rgba(255,255,255,.12)"></rect>
+  <rect width="400" height="36" rx="16" fill="#0f172a"></rect>
+  <circle cx="24" cy="18" r="6" fill="#f87171"></circle><circle cx="44" cy="18" r="6" fill="#fbbf24"></circle><circle cx="64" cy="18" r="6" fill="#34d399"></circle>
+  <rect x="24" y="56" width="352" height="8" rx="4" fill="url(#g1)"></rect>
+  <rect x="24" y="80" width="320" height="6" rx="3" fill="rgba(255,255,255,.2)"></rect><rect x="24" y="96" width="302" height="6" rx="3" fill="rgba(255,255,255,.2)"></rect><rect x="24" y="112" width="284" height="6" rx="3" fill="rgba(255,255,255,.2)"></rect><rect x="24" y="128" width="266" height="6" rx="3" fill="rgba(255,255,255,.2)"></rect><rect x="24" y="144" width="248" height="6" rx="3" fill="rgba(255,255,255,.2)"></rect><rect x="24" y="160" width="230" height="6" rx="3" fill="rgba(255,255,255,.2)"></rect><rect x="24" y="176" width="212" height="6" rx="3" fill="rgba(255,255,255,.2)"></rect><rect x="24" y="192" width="194" height="6" rx="3" fill="rgba(255,255,255,.2)"></rect><rect x="24" y="208" width="176" height="6" rx="3" fill="rgba(255,255,255,.2)"></rect>
+  <path d="M340 120 l20 20 l-20 20" stroke="#60a5fa" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg></div>
+          <div class="p-5"><h3 class="font-semibold text-lg">Code editor &amp; build system</h3><p class="mt-1 text-sm text-neutral-300">Developer‑first workflows for speed and safety.</p></div>
+        </article>
+        <article class="rounded-2xl border border-white/10 bg-white/5 overflow-hidden">
+          <div class="aspect-[16/9] bg-neutral-900 border-b border-white/10 flex items-center justify-center"><svg viewBox="0 0 400 240" class="w-11/12 h-5/6" role="img" aria-label="Cloud and API">
+  <rect width="400" height="240" rx="16" fill="#0b1220" stroke="rgba(255,255,255,.12)"></rect>
+  <path d="M120 130a46 46 0 1 1 78-36a38 38 0 1 1 14 74H120z" fill="#1f2937" stroke="rgba(255,255,255,.15)"></path>
+  <rect x="250" y="72" width="64" height="64" rx="10" fill="#0f172a" stroke="#22d3ee"></rect>
+  <text x="282" y="110" text-anchor="middle" font-size="16" fill="#22d3ee">API</text>
+  <path d="M184 112 H246" stroke="#60a5fa" stroke-width="6" stroke-linecap="round"></path><circle cx="246" cy="112" r="6" fill="#60a5fa"></circle>
+  <path d="M250 160 H120" stroke="#34d399" stroke-width="6" stroke-linecap="round"></path><circle cx="120" cy="160" r="6" fill="#34d399"></circle>
+</svg></div>
+          <div class="p-5"><h3 class="font-semibold text-lg">Cloud services &amp; APIs</h3><p class="mt-1 text-sm text-neutral-300">Resilient, scalable, well‑documented integrations.</p></div>
+        </article>
+        <article class="rounded-2xl border border-white/10 bg-white/5 overflow-hidden">
+          <div class="aspect-[16/9] bg-neutral-900 border-b border-white/10 flex items-center justify-center"><svg viewBox="0 0 400 240" class="w-11/12 h-5/6" role="img" aria-label="Analytics">
+  <rect width="400" height="240" rx="16" fill="#0b1220" stroke="rgba(255,255,255,.12)"></rect>
+  <rect x="40" y="50" width="4" height="140" fill="rgba(255,255,255,.2)"></rect><rect x="40" y="190" width="320" height="4" fill="rgba(255,255,255,.2)"></rect>
+  <rect x="70" y="130" width="28" height="60" fill="#60a5fa"></rect><rect x="124" y="118" width="28" height="72" fill="#60a5fa"></rect><rect x="178" y="106" width="28" height="84" fill="#60a5fa"></rect><rect x="232" y="94" width="28" height="96" fill="#60a5fa"></rect><rect x="286" y="82" width="28" height="108" fill="#60a5fa"></rect>
+  <polyline points="60,160 98,120 152,140 206,100 260,118 314,90 350,110" fill="none" stroke="#34d399" stroke-width="4"></polyline>
+</svg></div>
+          <div class="p-5"><h3 class="font-semibold text-lg">Product analytics</h3><p class="mt-1 text-sm text-neutral-300">Dashboards that drive decisions — not vanity.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PACKAGES (FULL) -->
+    <section id="packages" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl sm:text-4xl font-bold">Packages &amp; Offers</h2>
+        <p class="mt-3 text-neutral-300">Choose a starting lane. We’ll shape scope, budget and timeline around your goals.</p>
+      </div>
+      <div class="mt-10 grid lg:grid-cols-4 md:grid-cols-2 gap-6">
+        <article class="rounded-2xl border p-6 border-white/10 bg-white/5">
+          <div class="flex items-start justify-between gap-4">
+            <div><h3 class="text-xl font-semibold">Sparks (Idea)</h3><p class="mt-1 text-sm text-neutral-300">Validate fast before you invest</p></div>
+            <div class="text-right"><div class="text-xl font-semibold">from £3.5k</div><div class="text-xs text-neutral-400">2‑week discovery • ex VAT</div><span class="mt-2 inline-block text-[10px] uppercase tracking-wider rounded-full bg-white/10 border border-white/15 px-2 py-1 text-neutral-300">Great for first‑time founders</span></div>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-neutral-200">
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Problem &amp; audience fit</li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-cyan-300"></span>User research &amp; prototype</li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Delivery plan &amp; budget</li>
+          </ul>
+          <div class="mt-6 flex items-center gap-3"><a href="#contact" class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold hover:bg-blue-500">Get proposal</a><a href="#process" class="text-sm text-neutral-300 hover:text-white">See how we work</a></div>
+        </article>
+
+        <article class="rounded-2xl border p-6 border-blue-500/40 bg-gradient-to-b from-blue-600/10 to-white/[0.04] shadow-[0_0_40px_-10px_rgba(37,99,235,0.5)]">
+          <div class="flex items-start justify-between gap-4">
+            <div><h3 class="text-xl font-semibold">Ignite (MVP)</h3><p class="mt-1 text-sm text-neutral-300">Ship a usable MVP in weeks</p></div>
+            <div class="text-right"><div class="text-xl font-semibold">from £18k</div><div class="text-xs text-neutral-400">4–8 weeks • ex VAT</div></div>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-neutral-200">
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Brand, UI &amp; UX</li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Backend + APIs</li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Analytics &amp; feedback</li>
+          </ul>
+          <div class="mt-6 flex items-center gap-3"><a href="#contact" class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold hover:bg-blue-500">Get proposal</a><a href="#process" class="text-sm text-neutral-300 hover:text-white">See how we work</a></div>
+        </article>
+
+        <article class="rounded-2xl border p-6 border-white/10 bg-white/5">
+          <div class="flex items-start justify-between gap-4">
+            <div><h3 class="text-xl font-semibold">Accelerate (V1)</h3><p class="mt-1 text-sm text-neutral-300">Scale your MVP into a product</p></div>
+            <div class="text-right"><div class="text-xl font-semibold">from £35k</div><div class="text-xs text-neutral-400">ex VAT</div></div>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-neutral-200">
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Roadmap &amp; sprints</li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Performance &amp; security</li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Billing &amp; onboarding</li>
+          </ul>
+          <div class="mt-6 flex items-center gap-3"><a href="#contact" class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold hover:bg-blue-500">Get proposal</a><a href="#process" class="text-sm text-neutral-300 hover:text-white">See how we work</a></div>
+        </article>
+
+        <article class="rounded-2xl border p-6 border-white/10 bg-white/5">
+          <div class="flex items-start justify-between gap-4">
+            <div><h3 class="text-xl font-semibold">Venture (Partner)</h3><p class="mt-1 text-sm text-neutral-300">We co‑build and co‑grow with you</p></div>
+            <div class="text-right"><div class="text-xl font-semibold">from £12k/mo</div><div class="text-xs text-neutral-400">retainer • ex VAT</div></div>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-neutral-200">
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Flexible resourcing</li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Growth &amp; marketing ops</li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-cyan-300"></span>SLAs &amp; support</li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Advisory &amp; fundraising</li>
+          </ul>
+          <div class="mt-6 flex items-center gap-3"><a href="#contact" class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold hover:bg-blue-500">Get proposal</a><a href="#process" class="text-sm text-neutral-300 hover:text-white">See how we work</a></div>
+        </article>
+      </div>
+      <p class="mt-6 text-sm text-neutral-400">Guide pricing shown — final fixed quote after discovery. UK VAT applies where relevant.</p>
+    </section>
+
+    <!-- PROCESS (FULL) -->
+    <section id="process" class="border-y border-white/10 bg-neutral-900/30">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl sm:text-4xl font-bold">How we work</h2>
+          <p class="mt-3 text-neutral-300 max-w-2xl">Clear delivery from discovery to launch — then continuous improvement based on data.</p>
+        </div>
+        <ol class="mt-10 grid md:grid-cols-5 gap-4">
+          <li class="relative"><div class="rounded-2xl h-full border border-white/10 bg-white/5 p-5"><div class="flex items-center gap-3"><span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 font-semibold">1</span><h3 class="text-lg font-semibold">Discover</h3></div><p class="mt-3 text-sm text-neutral-300">Workshops, research, scope, success metrics.</p></div></li>
+          <li class="relative"><div class="rounded-2xl h-full border border-white/10 bg-white/5 p-5"><div class="flex items-center gap-3"><span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 font-semibold">2</span><h3 class="text-lg font-semibold">Design</h3></div><p class="mt-3 text-sm text-neutral-300">Brand, UX flows, prototypes, design system.</p></div></li>
+          <li class="relative"><div class="rounded-2xl h-full border border-white/10 bg-white/5 p-5"><div class="flex items-center gap-3"><span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 font-semibold">3</span><h3 class="text-lg font-semibold">Build</h3></div><p class="mt-3 text-sm text-neutral-300">MVP/V1 implementation with CI/CD and QA.</p></div></li>
+          <li class="relative"><div class="rounded-2xl h-full border border-white/10 bg-white/5 p-5"><div class="flex items-center gap-3"><span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 font-semibold">4</span><h3 class="text-lg font-semibold">Launch</h3></div><p class="mt-3 text-sm text-neutral-300">Go‑to‑market, analytics, performance hardening.</p></div></li>
+          <li class="relative"><div class="rounded-2xl h-full border border-white/10 bg-white/5 p-5"><div class="flex items-center gap-3"><span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 font-semibold">5</span><h3 class="text-lg font-semibold">Grow</h3></div><p class="mt-3 text-sm text-neutral-300">Iterate based on data, ship weekly.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES (FULL) -->
+    <section id="capabilities" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl sm:text-4xl font-bold">Capabilities</h2>
+        <p class="mt-3 text-neutral-300 max-w-2xl">End‑to‑end teams — product, design, engineering, cloud and growth.</p>
+      </div>
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-6"><h3 class="text-xl font-semibold">Product</h3><ul class="mt-3 grid grid-cols-2 gap-2 text-sm text-neutral-300"><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Discovery</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Roadmapping</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>User research</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Analytics</li></ul></div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-6"><h3 class="text-xl font-semibold">Design</h3><ul class="mt-3 grid grid-cols-2 gap-2 text-sm text-neutral-300"><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Branding</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>UI/UX</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Prototyping</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Design systems</li></ul></div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-6"><h3 class="text-xl font-semibold">Engineering</h3><ul class="mt-3 grid grid-cols-2 gap-2 text-sm text-neutral-300"><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Web &amp; Mobile</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>APIs &amp; Integrations</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Data &amp; AI</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>QA Automation</li></ul></div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-6"><h3 class="text-xl font-semibold">Cloud &amp; DevOps</h3><ul class="mt-3 grid grid-cols-2 gap-2 text-sm text-neutral-300"><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>AWS/GCP</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Docker/K8s</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>CI/CD</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Observability</li></ul></div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-6"><h3 class="text-xl font-semibold">Security &amp; Compliance</h3><ul class="mt-3 grid grid-cols-2 gap-2 text-sm text-neutral-300"><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Auth &amp; SSO</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>OWASP</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>GDPR</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Pen‑test ready</li></ul></div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-6"><h3 class="text-xl font-semibold">Growth</h3><ul class="mt-3 grid grid-cols-2 gap-2 text-sm text-neutral-300"><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Go‑to‑market</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>SEO/ASO</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Paid &amp; CRM</li><li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Experimentation</li></ul></div>
+      </div>
+    </section>
+
+    <!-- WORK (FULL) -->
+    <section id="work" class="border-y border-white/10 bg-neutral-900/30">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl sm:text-4xl font-bold">Selected Work</h2>
+          <p class="mt-3 text-neutral-300 max-w-2xl">NDA‑friendly snapshots. Full case studies available on request.</p>
+        </div>
+        <div class="mt-10 grid md:grid-cols-3 gap-6">
+          <article class="rounded-2xl border border-white/10 bg-white/5 overflow-hidden">
+            <div class="aspect-[16/9] bg-neutral-900 border-b border-white/10 flex items-center justify-center"><svg viewBox="0 0 400 240" class="w-11/12 h-5/6" role="img" aria-label="Code editor illustration">
+  <defs><linearGradient id="g1" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+  <rect width="400" height="240" rx="16" fill="#0b1220" stroke="rgba(255,255,255,.12)"></rect>
+  <rect width="400" height="36" rx="16" fill="#0f172a"></rect>
+  <circle cx="24" cy="18" r="6" fill="#f87171"></circle><circle cx="44" cy="18" r="6" fill="#fbbf24"></circle><circle cx="64" cy="18" r="6" fill="#34d399"></circle>
+  <rect x="24" y="56" width="352" height="8" rx="4" fill="url(#g1)"></rect>
+  <rect x="24" y="80" width="320" height="6" rx="3" fill="rgba(255,255,255,.2)"></rect><rect x="24" y="96" width="302" height="6" rx="3" fill="rgba(255,255,255,.2)"></rect><rect x="24" y="112" width="284" height="6" rx="3" fill="rgba(255,255,255,.2)"></rect><rect x="24" y="128" width="266" height="6" rx="3" fill="rgba(255,255,255,.2)"></rect><rect x="24" y="144" width="248" height="6" rx="3" fill="rgba(255,255,255,.2)"></rect><rect x="24" y="160" width="230" height="6" rx="3" fill="rgba(255,255,255,.2)"></rect><rect x="24" y="176" width="212" height="6" rx="3" fill="rgba(255,255,255,.2)"></rect><rect x="24" y="192" width="194" height="6" rx="3" fill="rgba(255,255,255,.2)"></rect><rect x="24" y="208" width="176" height="6" rx="3" fill="rgba(255,255,255,.2)"></rect>
+  <path d="M340 120 l20 20 l-20 20" stroke="#60a5fa" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg></div>
+            <div class="p-5"><span class="inline-flex text-xs rounded-full bg-blue-600/20 text-blue-300 px-2 py-1">MVP</span><h3 class="mt-3 font-semibold text-lg">Fintech MVP</h3><p class="mt-1 text-sm text-neutral-300">Onboarded first 1k users in 6 weeks</p></div>
+          </article>
+          <article class="rounded-2xl border border-white/10 bg-white/5 overflow-hidden">
+            <div class="aspect-[16/9] bg-neutral-900 border-b border-white/10 flex items-center justify-center"><svg viewBox="0 0 400 240" class="w-11/12 h-5/6" role="img" aria-label="Cloud and API">
+  <rect width="400" height="240" rx="16" fill="#0b1220" stroke="rgba(255,255,255,.12)"></rect>
+  <path d="M120 130a46 46 0 1 1 78-36a38 38 0 1 1 14 74H120z" fill="#1f2937" stroke="rgba(255,255,255,.15)"></path>
+  <rect x="250" y="72" width="64" height="64" rx="10" fill="#0f172a" stroke="#22d3ee"></rect>
+  <text x="282" y="110" text-anchor="middle" font-size="16" fill="#22d3ee">API</text>
+  <path d="M184 112 H246" stroke="#60a5fa" stroke-width="6" stroke-linecap="round"></path><circle cx="246" cy="112" r="6" fill="#60a5fa"></circle>
+  <path d="M250 160 H120" stroke="#34d399" stroke-width="6" stroke-linecap="round"></path><circle cx="120" cy="160" r="6" fill="#34d399"></circle>
+</svg></div>
+            <div class="p-5"><span class="inline-flex text-xs rounded-full bg-blue-600/20 text-blue-300 px-2 py-1">V1</span><h3 class="mt-3 font-semibold text-lg">B2B SaaS V1</h3><p class="mt-1 text-sm text-neutral-300">Reduced lead‑to‑demo by 38%</p></div>
+          </article>
+          <article class="rounded-2xl border border-white/10 bg-white/5 overflow-hidden">
+            <div class="aspect-[16/9] bg-neutral-900 border-b border-white/10 flex items-center justify-center"><svg viewBox="0 0 400 240" class="w-11/12 h-5/6" role="img" aria-label="Analytics">
+  <rect width="400" height="240" rx="16" fill="#0b1220" stroke="rgba(255,255,255,.12)"></rect>
+  <rect x="40" y="50" width="4" height="140" fill="rgba(255,255,255,.2)"></rect><rect x="40" y="190" width="320" height="4" fill="rgba(255,255,255,.2)"></rect>
+  <rect x="70" y="130" width="28" height="60" fill="#60a5fa"></rect><rect x="124" y="118" width="28" height="72" fill="#60a5fa"></rect><rect x="178" y="106" width="28" height="84" fill="#60a5fa"></rect><rect x="232" y="94" width="28" height="96" fill="#60a5fa"></rect><rect x="286" y="82" width="28" height="108" fill="#60a5fa"></rect>
+  <polyline points="60,160 98,120 152,140 206,100 260,118 314,90 350,110" fill="none" stroke="#34d399" stroke-width="4"></polyline>
+</svg></div>
+            <div class="p-5"><span class="inline-flex text-xs rounded-full bg-blue-600/20 text-blue-300 px-2 py-1">Growth</span><h3 class="mt-3 font-semibold text-lg">Consumer App</h3><p class="mt-1 text-sm text-neutral-300">Top‑10 category launch in EMEA</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ (FULL) -->
+    <section id="faq" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+      <div class="max-w-2xl"><h2 class="text-3xl sm:text-4xl font-bold">FAQ</h2><p class="mt-3 text-neutral-300 max-w-2xl">Quick answers to common questions — ask us anything else.</p></div>
+      <div class="mt-8 grid md:grid-cols-2 gap-6">
+        <details class="rounded-2xl border border-white/10 bg-white/5 p-5"><summary class="font-medium cursor-pointer">What does a typical MVP engagement include?</summary><p class="mt-3 text-sm text-neutral-300">Discovery, UX/UI, engineering for web/mobile, CI/CD, basic analytics, and a launch checklist. We agree a fixed scope upfront.</p></details>
+        <details class="rounded-2xl border border-white/10 bg-white/5 p-5"><summary class="font-medium cursor-pointer">How do you price?</summary><p class="mt-3 text-sm text-neutral-300">Fixed‑scope packages to start, then a flexible retainer or per‑sprint model for ongoing work. Everything is transparent before we begin.</p></details>
+        <details class="rounded-2xl border border-white/10 bg-white/5 p-5"><summary class="font-medium cursor-pointer">Do I own the IP?</summary><p class="mt-3 text-sm text-neutral-300">Yes. You own the code, assets, and accounts from day one.</p></details>
+        <details class="rounded-2xl border border-white/10 bg-white/5 p-5"><summary class="font-medium cursor-pointer">Can you work with my in‑house team?</summary><p class="mt-3 text-sm text-neutral-300">Absolutely. We can augment your team, set up processes, and hand over smoothly.</p></details>
+      </div>
+    </section>
+
+    <!-- CONTACT (FULL) -->
+    <section id="contact" class="border-y border-white/10 bg-neutral-900/30">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl sm:text-4xl font-bold">Let’s talk</h2>
+          <p class="mt-3 text-neutral-300 max-w-2xl">Tell us about your idea — we’ll reply with a short plan, timeframe and budget range.</p>
+        </div>
+        <div class="mt-8 grid lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 rounded-2xl border border-white/10 bg-white/5 p-6">
+            <form class="grid grid-cols-1 sm:grid-cols-2 gap-4" onsubmit="event.preventDefault(); this.outerHTML='<div class=\'rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-200\'>Thanks — we’ll be in touch within one business day.</div>'">
+              <div><label class="text-sm text-neutral-300">Name</label><input required class="mt-1 w-full rounded-xl bg-neutral-800 border border-white/10 p-3 outline-none" placeholder="Jane Founder"></div>
+              <div><label class="text-sm text-neutral-300">Email</label><input type="email" required class="mt-1 w-full rounded-xl bg-neutral-800 border border-white/10 p-3 outline-none" placeholder="you@example.com"></div>
+              <div class="sm:col-span-2"><label class="text-sm text-neutral-300">Project idea</label><textarea rows="5" class="mt-1 w-full rounded-xl bg-neutral-800 border border-white/10 p-3 outline-none" placeholder="Tell us about the problem, audience, and goals..."></textarea></div>
+              <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-xs text-neutral-400"><input type="checkbox" class="h-4 w-4 rounded border-white/20 bg-neutral-800">I’m open to signing an NDA</div>
+                <button type="submit" class="rounded-xl bg-white text-neutral-900 px-5 py-3 font-semibold hover:opacity-90">Send</button>
+              </div>
+              <p class="sm:col-span-2 text-xs text-neutral-400">By sending, you agree to be contacted about your project. No spam, ever.</p>
+            </form>
+          </div>
+          <aside class="rounded-2xl border border-white/10 bg-white/5 p-6">
+            <h3 class="font-semibold">HQ</h3><p class="mt-2 text-sm text-neutral-300">London, United Kingdom</p>
+            <div class="mt-4 h-px w-full bg-white/10"></div>
+            <h3 class="mt-4 font-semibold">Availability</h3><p class="mt-2 text-sm text-neutral-300">New MVP/V1 slots open monthly. Start with a discovery call.</p>
+            <div class="mt-4 h-px w-full bg-white/10"></div>
+            <h3 class="mt-4 font-semibold">Email</h3><p class="mt-2 text-sm text-neutral-300">hello@quantum‑ignitions.com (placeholder)</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 text-sm text-neutral-400">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+      <p>© 2025 Quantum Ignitions Ltd — Launch faster. Market smarter.</p>
+      <div class="flex items-center gap-4">
+        <a href="privacy.html" class="hover:text-white">Privacy</a>
+        <a href="terms.html" class="hover:text-white">Terms</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms & Conditions — Quantum Ignitions Ltd</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<body class="bg-neutral-900 text-neutral-100">
+  <!-- Analytics config (set your real IDs here) -->
+  <script>
+    window.ANALYTICS_PROVIDER = 'ga4';          // 'ga4' (default) or extend as needed
+    window.ANALYTICS_ID = 'G-XXXXXXX';          // TODO: replace with your GA4 Measurement ID
+  </script>
+
+  <!-- Cookie Banner -->
+  <div id="cookie-banner" class="fixed inset-x-0 bottom-0 z-50 hidden p-4">
+    <div class="mx-auto max-w-4xl rounded-2xl border border-white/10 bg-neutral-900/95 backdrop-blur p-4 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <p class="text-sm text-neutral-200">
+          We use essential cookies to make this site work, and optional analytics to improve it. You can change your choice anytime.
+        </p>
+        <div class="flex shrink-0 gap-2">
+          <button onclick="rejectAllCookies()" class="rounded-xl border border-white/15 px-4 py-2 text-sm hover:bg-white/5">Reject all</button>
+          <button onclick="acceptAllCookies()" class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold hover:bg-blue-500">Accept all</button>
+          <a href="privacy.html" class="rounded-xl border border-white/15 px-4 py-2 text-sm hover:bg-white/5">Learn more</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    const KEY = 'cookieConsent';
+    function get() { try { return JSON.parse(localStorage.getItem(KEY) || '{"analytics":null}'); } catch(e){ return {analytics:null}; } }
+    function set(v){ localStorage.setItem(KEY, JSON.stringify(v)); }
+    function showBanner(){ var c=get(); var el=document.getElementById('cookie-banner'); if(!el) return; el.style.display = (c.analytics===null)?'block':'none'; }
+
+    // --- Analytics loading (GA4-ready, extendable) ---
+    const PROVIDER = window.ANALYTICS_PROVIDER || 'ga4';
+    const ID = window.ANALYTICS_ID || '';
+
+    function loadGA4(id){
+      if (!id || /XXXX/.test(id) || document.getElementById('ga4-src')) return;
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); } window.gtag = gtag;
+      var s = document.createElement('script');
+      s.async = true; s.id = 'ga4-src';
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+      document.head.appendChild(s);
+      var inline = document.createElement('script');
+      inline.text = "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '" + id + "');";
+      document.head.appendChild(inline);
+      console.debug('[analytics] GA4 loaded with', id);
+    }
+    function enableAnalytics(){
+      var c = get();
+      if (c.analytics !== true) return;
+      if (PROVIDER === 'ga4') loadGA4(ID);
+    }
+    function disableGA4(id){
+      if (!id || /XXXX/.test(id)) return;
+      window['ga-disable-' + id] = true;
+      console.debug('[analytics] GA4 disabled', id);
+    }
+    function disableAnalytics(){
+      if (PROVIDER === 'ga4') disableGA4(ID);
+    }
+
+    window.acceptAllCookies = function(){
+      set({analytics:true});
+      disableAnalytics();  // ensure clean state, then enable
+      enableAnalytics();
+      showBanner();
+    }
+    window.rejectAllCookies = function(){
+      set({analytics:false});
+      disableAnalytics();
+      showBanner();
+    }
+
+    document.addEventListener('DOMContentLoaded', function(){
+      showBanner();
+      enableAnalytics();
+    });
+  })();
+  </script>
+
+  <main class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-10">
+    <a href="index.html" class="text-sm text-blue-300 hover:underline">← Back to site</a>
+    <h1 class="mt-4 text-3xl sm:text-4xl font-bold">Terms &amp; Conditions</h1>
+    <p class="mt-2 text-neutral-300 text-sm">Governing law: England &amp; Wales. By using this site or engaging us, you agree to these terms.</p>
+    <section class="mt-8 space-y-6 text-sm leading-6 text-neutral-200">
+      <div><h2 class="font-semibold">Services</h2><p>Product strategy, design and engineering as set out in the applicable Statement of Work (SoW) or Order.</p></div>
+      <div><h2 class="font-semibold">Fees & payment</h2><p>Invoices are due within 14 days; UK VAT applies where relevant. Statutory interest and recovery costs may be charged on overdue amounts.</p></div>
+      <div><h2 class="font-semibold">IP</h2><p>On full payment, we assign IP in bespoke deliverables. Our pre‑existing materials, tools and know‑how remain ours; we grant you a perpetual licence to use them as embedded in the deliverables.</p></div>
+      <div><h2 class="font-semibold">Liability</h2><p>Liability is capped at the total fees paid in the 12 months before the claim. We exclude indirect or consequential loss where permitted. Nothing limits liability where it would be unlawful to do so.</p></div>
+      <div><h2 class="font-semibold">Termination</h2><p>Material breach (with a reasonable remedy period) or for convenience with the notice period set out in the SoW.</p></div>
+    </section>
+    <footer class="mt-10 text-sm text-neutral-400"><a class="hover:text-white" href="privacy.html">Privacy</a> • © 2025 Quantum Ignitions Ltd</footer>
+  </main>
+</body>
+</html>
